@@ -9,7 +9,7 @@ const port = process.env.PORT || 3000;
 
 // MongoDB connection
 mongoose.connect(process.env.MONGODB_URI);
-const db = mongoose.connection;;
+const db = mongoose.connection;
 
 db.on('error', console.error.bind(console, 'MongoDB connection error:'));
 db.once('open', () => {
@@ -84,5 +84,3 @@ app.get('/api/journal', async (req, res) => {
 app.listen(port, () => {
     console.log(`Server running at http://localhost:${port}/`);
 });
-
-require('dotenv').config();
