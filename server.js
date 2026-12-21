@@ -7,10 +7,8 @@ const app = express();
 const port = process.env.PORT || 3000;
 
 // MongoDB connection
-mongoose.connect('mongodb://localhost:27017/adhd_support_db', {
-    mongoose.connect(process.env.MONGODB_URI);
-});
-const db = mongoose.connection;
+mongoose.connect(process.env.MONGODB_URI);
+const db = mongoose.connection;;
 
 db.on('error', console.error.bind(console, 'MongoDB connection error:'));
 db.once('open', () => {
